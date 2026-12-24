@@ -19,8 +19,8 @@ class Bert(nn.Module):
             self.bert = BertModel.from_pretrained("/data2/chenweixing/Other/VQA/bert-base-uncased", config=config)
         elif lan == 'RoBERTa':
             from transformers import RobertaModel, RobertaConfig
-            config = RobertaConfig.from_pretrained("/data2/chenweixing/Other/VQA/roberta-base", output_hidden_states=True)
-            self.bert = RobertaModel.from_pretrained("/data2/chenweixing/Other/VQA/roberta-base", config=config)
+            config = RobertaConfig.from_pretrained("roberta-base", output_hidden_states=True)
+            self.bert = RobertaModel.from_pretrained("roberta-base", config=config)
         elif lan == 'DeBERTa':
             from transformers import DebertaConfig, DebertaModel
             config = DebertaConfig.from_pretrained("microsoft/deberta-base", output_hidden_states=True)

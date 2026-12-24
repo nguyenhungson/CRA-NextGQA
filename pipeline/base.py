@@ -16,7 +16,7 @@ class BasePipeline(object):
         self.cfgs = cfgs
         # set cuda device
         os.environ['CUDA_VISIBLE_DEVICES'] = cfgs["misc"]["cuda"]
-        os.environ['CUDA_LAUNCH_BLOCKING'] = '1'
+        os.environ.setdefault('CUDA_LAUNCH_BLOCKING', '0')
         self.tokenizer = build_tokenizer(cfgs)
         self.a2id, self.id2a, self.a2v = None, None, None
         if not cfgs["dataset"]["mc"]:

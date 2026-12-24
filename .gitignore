@@ -1,3 +1,14 @@
 *.pyc
 output/*
-data
+data/output/
+/data/
+/features/
+/causal/
+/roberta-base/
+*.pt
+*.pth
+*.h5
+*.npy
+*.log
+__pycache__/
+.env

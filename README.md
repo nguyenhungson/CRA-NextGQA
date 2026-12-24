@@ -1,3 +1,32 @@
+## NExT-GQA reproduction
+
+Based on [WissingChen/CRA-GQA](https://github.com/WissingChen/CRA-GQA/tree/aaf4da4961337b3f2db53b2493ce0faa5ac05012). The original paper and authors are credited below.
+
+The launcher uses the upstream CRA training step, loss, scheduler and evaluation. It trains from epoch 1 with RoBERTa-base and precomputed CLIP-L features. No Q-Bound, WHAT, or checkpoint warm start. The NExT-GQA YAML specifies 30 epochs, seed 2024, batch 64 and Adam AMSGrad at 1e-5. Activation checkpointing reduces RoBERTa memory consumption. GPU 0 uses asynchronous scheduling.
+
+### Inputs
+
+Use a fresh output directory. Place files relative to this checkout.
+
+- data/nextgqa/ contains train.csv, val.csv, test.csv and gsub_{val,test}.json and frame2time_{val,test}.json. Omit optional GPT augmentation.
+- features/ contains train.h5, val.h5 and test.h5 with vid and CLIPL_I.
+- roberta-base/ contains local model and tokenizer files.
+- causal/ contains qa_graphs.npy and visual_clusters.npy built on all 34,132 training rows. The launcher verifies the exact artifacts by SHA-256 before loading. Data, weights and artifacts are external to this repository.
+
+This reproduction uses the official full split including rows with duplicate choices. It checks row counts and disjoint video IDs. These checks cannot exclude repeated content under different IDs.
+
+### Launch
+
+Use the upstream dependencies with PyTorch 2.6, CUDA 12.4 and support for PyG. Only use trusted local artifacts as the causal graph requires legacy pickle loading.
+
+~~~bash
+CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1 python -u run_next.py
+~~~
+
+Each epoch writes weights and validation/test metrics to output/next30/eNN.pt and eNN.json. Use validation accuracy for checkpoint selection. Test scores are descriptive. The upstream checkpoint directory also stores current and best validation training states.
+
+---
+
 # <a href="https://arxiv.org/pdf/2503.07635"> Cross-modal Causal Relation Alignment for Video Question Grounding </a>
 
 [Weixing Chen](https://wissingchen.github.io/), [Yang Liu](https://yangliu9208.github.io/), Binglin Chen, Jiandong Su, Yongsen Zheng, [Liang Lin](http://www.linliang.net/)
@@ -97,3 +126,4 @@ The causal module used in the paper has been integrated into the open-source cau
   year={2025}
 }
 ```
+
