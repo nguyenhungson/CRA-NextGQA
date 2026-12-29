@@ -1,0 +1,71 @@
+dataset:
+  a2id: null
+  amax_words: 38
+  batch_size: 64
+  causal_feature_path: causal
+  csv_path: data/nextgqa
+  feat_type: CLIPL
+  features_path: features
+  max_feats: 32
+  mc: 5
+  name: nextgqa
+  num_thread_reader: 4
+  qmax_words: 30
+  vocab_path: null
+misc:
+  cuda: '0'
+  info: Temp[CLIP] (CRA)
+  running_name: CRA/NextGQA/CRA
+  seed: 2024
+model:
+  baseline: refine
+  d_ff: 768
+  d_model: 768
+  do: true
+  dropout: 0.3
+  feature_dim: 768
+  gamma: 1
+  lamb: 0.15
+  lan: RoBERTa
+  lan_weight_path: roberta-base
+  n_negs: 1
+  name: CRA
+  num_heads: 8
+  num_layers: 2
+  prop_num: 1
+  sigma: 9
+  time_penalty: null
+  vg_loss: 1
+  vocab_size: 50265
+  vote: 0
+  window_sizes:
+  - 1
+  - 3
+  - 5
+  word_dim: 768
+optim:
+  amsgrad: true
+  clip: 12
+  epochs: 15
+  loss:
+    align:
+      g: 0.5
+    ce:
+      vq: 1
+      vqa: 1
+  lr: 1.0e-05
+  lr_scheduler: warmup
+  optimizer: Adam
+  pipeline: cra
+  save_period: 1
+  step_size: 1
+  weight_decay: 0
+stat:
+  monitor:
+    display_port: 8099
+    early_stop: 30
+    metric: acc
+    mode: max
+    vis: false
+  record_dir: ./output
+  resume: null
